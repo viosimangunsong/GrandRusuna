@@ -1,0 +1,186 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ===== BACKGROUND (TAJAM) ===== */
+body{
+    min-height:100vh;
+    background:
+        linear-gradient(
+            rgba(173,216,230,.25),
+            rgba(255,253,245,.35)
+        ),
+        url('rektor.png') center/cover no-repeat;
+    position:relative;
+}
+
+/* HAPUS BLUR BESAR, GANTI SOFT OVERLAY */
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(255,255,255,.25),
+            rgba(255,255,255,.05)
+        );
+    pointer-events:none;
+}
+
+/* ===== WRAPPER ===== */
+.auth-wrapper{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* ===== CARD ===== */
+.auth-card{
+    width:360px;
+    padding:32px;
+    border-radius:22px;
+    text-align:center;
+
+    background: rgba(255,255,255,.78);
+    backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,.4),
+        0 18px 40px rgba(0,0,0,.25),
+        0 0 30px rgba(135,206,235,.45);
+
+    transition:.35s ease;
+}
+
+.auth-card:hover{
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,.6),
+        0 24px 55px rgba(0,0,0,.3),
+        0 0 45px rgba(135,206,235,.7);
+}
+
+/* ===== LOGO ===== */
+.logo{
+    width:70px;
+    margin-bottom:10px;
+}
+
+/* ===== TEXT ===== */
+h2{
+    color:#1976d2;
+}
+
+p{
+    font-size:13px;
+    color:#555;
+    margin-bottom:22px;
+}
+
+/* ===== INPUT ===== */
+.field{
+    position:relative;
+    margin-bottom:18px;
+}
+
+.field input{
+    width:100%;
+    padding:13px 14px;
+    border:none;
+    border-radius:14px;
+    outline:none;
+
+    background: rgba(255,255,255,.92);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.1);
+
+    transition:.25s;
+}
+
+.field input:focus{
+    box-shadow:
+        inset 0 0 0 2px #64b5f6,
+        0 0 10px rgba(100,181,246,.45);
+}
+
+.field label{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:13px;
+    color:#777;
+    pointer-events:none;
+    transition:.25s;
+}
+
+.field input:focus ~ label,
+.field input:valid ~ label{
+    top:-8px;
+    font-size:11px;
+    background:white;
+    padding:0 6px;
+    color:#1976d2;
+    border-radius:6px;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:30px;
+
+    background: linear-gradient(
+        135deg,
+        #64b5f6,
+        #bbdefb
+    );
+
+    color:#003c8f;
+    font-weight:600;
+    cursor:pointer;
+
+    box-shadow:
+        0 8px 20px rgba(100,181,246,.5);
+
+    transition:.3s;
+}
+
+.btn:hover{
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 28px rgba(100,181,246,.75);
+}
+
+/* ===== SWITCH ===== */
+.switch{
+    display:block;
+    margin-top:16px;
+    font-size:13px;
+}
+
+.switch a{
+    color:#1976d2;
+    font-weight:600;
+    text-decoration:none;
+}
+
+/* ===== ANIMASI ===== */
+.slide-up{
+    animation: slideUp .8s ease;
+}
+
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(28px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
